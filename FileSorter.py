@@ -1,25 +1,24 @@
 import os, shutil
 
 carpetas = {'Pdf files' : ['.pdf'],
-            'images' : ['.png', '.jpg', 'webp'],
+            'images' : ['.png', '.jpg', '.webp'],
             'Hojas de calculo' : ['.xlsx', '.csv']}
 
 
 def Leer_Archivos(path: str):
     archivos = os.listdir(path)
-    archivos = [f for f in archivos if os.path.isfile(path+'/'+f)]
+    archivos = [
+        f for f in archivos 
+        if os.path.isfile(os.path.join(path,f))]
     return archivos
 
 
 def Generar_Carpetas(path: str):
 
-    if not os.path.exists(path + "otros/"):
-            os.makedirs(path + "otros/")
+    os.makedirs(os.path.join(path, "otros"), exist_ok=True)
 
     for carpeta, terminaciones in carpetas.items():
-        # Generamos las carpetas si no existen
-        if not os.path.exists(path + carpeta): 
-            os.makedirs(path + carpeta)
+        os.makedirs(os.path.join(path, carpeta), exist_ok=True)
 
 def Organizar_Archivos(archivos: list, path: str):
     # Clasificar archivos y mandarlos a sus carpetas
@@ -28,9 +27,12 @@ def Organizar_Archivos(archivos: list, path: str):
 
         for carpeta, terminaciones in carpetas.items():
             for terminacion in terminaciones:
-                if archivo.endswith(terminacion):
+                if archivo.lower().endswith(terminacion):
                     archivo_tiene_carpeta = True
-                    shutil.move(path + archivo, path + carpeta + "/" + archivo)
+                    shutil.move(os.path.join(path, archivo),os.path.join(path, carpeta, archivo))
                     break
         if not archivo_tiene_carpeta:
-            shutil.move(path + archivo, path + "otros/" + archivo)
+            shutil.move(
+                os.path.join(path, archivo),
+                os.path.join(path, "otros", archivo)
+            )
