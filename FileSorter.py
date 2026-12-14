@@ -13,14 +13,14 @@ def Leer_Archivos(path: str):
     return archivos
 
 
-def Generar_Carpetas(path: str):
+def Generate_Folders(path: str):
 
     os.makedirs(os.path.join(path, "otros"), exist_ok=True)
 
     for carpeta, terminaciones in carpetas.items():
         os.makedirs(os.path.join(path, carpeta), exist_ok=True)
 
-def Organizar_Archivos(archivos: list, path: str):
+def Sort_Files(archivos: list, path: str):
     # Clasificar archivos y mandarlos a sus carpetas
     for archivo in archivos:
         archivo_tiene_carpeta = False
