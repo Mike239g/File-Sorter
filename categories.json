@@ -8,14 +8,9 @@
     ".webp"
   ],
   "Hojas de calculo": [
-    ".xlsx",
-    ".csv"
+    ".xlsx"
   ],
   "Videos": [
     ".mp4"
-  ],
-  "Audios": [],
-  "Ejecutables": [
-    ".exe"
   ]
 }

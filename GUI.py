@@ -136,6 +136,43 @@ def Add_File_Extension():
     Show_Folder_Extensions()
 
 
+def Delete_Folder():
+    selection = folder_list.curselection()
+    if not selection:
+        messagebox.showinfo("Select a folder", "Select a folder to delete.", parent=root)
+        return
+
+    folder_name = folder_list.get(selection[0])
+    original_categories = Sorter.carpetas.copy()
+    del Sorter.carpetas[folder_name]
+    if not Save_Category_Changes():
+        Sorter.carpetas.clear()
+        Sorter.carpetas.update(original_categories)
+        return
+
+    Refresh_Folder_List()
+
+
+def Delete_File_Extension():
+    folder_selection = folder_list.curselection()
+    extension_selection = extension_list.curselection()
+    if not folder_selection:
+        messagebox.showinfo("Select a folder", "Select a folder first.", parent=root)
+        return
+    if not extension_selection:
+        messagebox.showinfo("Select an extension", "Select an extension to delete.", parent=root)
+        return
+
+    folder_name = folder_list.get(folder_selection[0])
+    extension_index = extension_selection[0]
+    removed_extension = Sorter.carpetas[folder_name].pop(extension_index)
+    if not Save_Category_Changes():
+        Sorter.carpetas[folder_name].insert(extension_index, removed_extension)
+        return
+
+    Show_Folder_Extensions()
+
+
 def Run():
     root.mainloop()
 
@@ -165,12 +202,18 @@ tk.Label(folder_column, text="Folders", font=('Arial', 11, 'bold')).pack(anchor=
 folder_list = tk.Listbox(folder_column, exportselection=False, height=7)
 folder_list.pack(fill="both", expand=True)
 folder_list.bind("<<ListboxSelect>>", Show_Folder_Extensions)
-tk.Button(folder_column, text="add folder", command=Add_Folder).pack(fill="x", pady=(5, 0))
+folder_actions = tk.Frame(folder_column)
+folder_actions.pack(fill="x", pady=(5, 0))
+tk.Button(folder_actions, text="add folder", command=Add_Folder).pack(side="left", fill="x", expand=True)
+tk.Button(folder_actions, text="delete folder", command=Delete_Folder).pack(side="left", fill="x", expand=True)
 
 tk.Label(extension_column, text="Extensions", font=('Arial', 11, 'bold')).pack(anchor="w")
 extension_list = tk.Listbox(extension_column, exportselection=False, height=7)
 extension_list.pack(fill="both", expand=True)
-tk.Button(extension_column, text="add file", command=Add_File_Extension).pack(fill="x", pady=(5, 0))
+extension_actions = tk.Frame(extension_column)
+extension_actions.pack(fill="x", pady=(5, 0))
+tk.Button(extension_actions, text="add extension", command=Add_File_Extension).pack(side="left", fill="x", expand=True)
+tk.Button(extension_actions, text="delete extension", command=Delete_File_Extension).pack(side="left", fill="x", expand=True)
 
 label2 = tk.Label(root, text="", font=('Arial', 12))
 label2.pack(pady=10)
