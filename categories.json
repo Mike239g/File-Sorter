@@ -1,0 +1,21 @@
+{
+  "Pdf files": [
+    ".pdf"
+  ],
+  "images": [
+    ".png",
+    ".jpg",
+    ".webp"
+  ],
+  "Hojas de calculo": [
+    ".xlsx",
+    ".csv"
+  ],
+  "Videos": [
+    ".mp4"
+  ],
+  "Audios": [],
+  "Ejecutables": [
+    ".exe"
+  ]
+}

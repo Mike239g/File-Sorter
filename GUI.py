@@ -64,6 +64,19 @@ def Show_Folder_Extensions(_event=None):
         extension_list.insert(tk.END, extension)
 
 
+def Save_Category_Changes():
+    try:
+        Sorter.Save_Categories()
+        return True
+    except OSError as error:
+        messagebox.showerror(
+            "Could not save categories",
+            f"The changes could not be saved:\n{error}",
+            parent=root,
+        )
+        return False
+
+
 def Add_Folder():
     folder_name = simpledialog.askstring("Add folder", "Enter the folder name:", parent=root)
     if folder_name is None:
@@ -78,6 +91,10 @@ def Add_Folder():
         return
 
     Sorter.carpetas[folder_name] = []
+    if not Save_Category_Changes():
+        del Sorter.carpetas[folder_name]
+        return
+
     Refresh_Folder_List()
     folder_list.selection_clear(0, tk.END)
     new_index = folder_list.get(0, tk.END).index(folder_name)
@@ -112,6 +129,10 @@ def Add_File_Extension():
         return
 
     Sorter.carpetas[folder_name].append(extension)
+    if not Save_Category_Changes():
+        Sorter.carpetas[folder_name].pop()
+        return
+
     Show_Folder_Extensions()
 
 
