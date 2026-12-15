@@ -1,0 +1,16 @@
+{
+  "Pdf files": [
+    ".pdf"
+  ],
+  "images": [
+    ".png",
+    ".jpg",
+    ".webp"
+  ],
+  "Hojas de calculo": [
+    ".xlsx"
+  ],
+  "Videos": [
+    ".mp4"
+  ]
+}
