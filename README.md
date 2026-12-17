@@ -1,24 +1,44 @@
 # File Sorter
 
-A Python desktop utility with a graphical interface (`tkinter`) to organize files inside a selected directory into categorized folders based on file extensions.
+File Sorter is a Python desktop application built with Tkinter. It moves files from a selected directory into folders based on their filename extensions.
 
-## Version 1.0 (Current Features)
+## Features
 
-- **Directory selection via GUI:** Choose any target folder using a native folder picker dialog.
-- **Automatic subfolder creation:** Creates destination folders if they do not already exist (`Pdf files`, `images`, `Hojas de calculo`, and a fallback `otros` folder).
-- **Extension-based file sorting:** Scans files in the selected directory (ignoring subdirectories), matches file extensions case-insensitively, and moves matching files into their corresponding folders.
-- **Status feedback:** Displays confirmation in the interface once files in the selected directory have been processed.
+- Choose a directory using the system folder picker.
+- Sort files located directly inside the selected directory. Subdirectories are not scanned.
+- Create destination folders automatically when sorting.
+- Match extensions without case sensitivity. Files whose extensions do not match a configured category go into the fallback `otros` folder.
+- Manage categories in the **Manage Folders** panel. Select a folder to see its extensions, then use **add**, **delete**, or **modify** to manage folders and extensions.
+- Save category changes in `categories.json` beside the application files and load them again when the application starts.
+- Show a completion message after sorting.
 
-## Project Structure
+The initial categories are:
 
-- `main.py`: Application entry point that launches the graphical interface.
-- `GUI.py`: Builds the `tkinter` window, buttons, labels, and connects UI actions to the sorting logic.
-- `FileSorter.py`: Contains the core logic for listing files, creating target folders, and moving files.
+| Destination folder | Extensions |
+| --- | --- |
+| `Pdf files` | `.pdf` |
+| `images` | `.png`, `.jpg`, `.webp` |
+| `Hojas de calculo` | `.xlsx`, `.csv` |
 
-## Future Improvements (Roadmap)
+The `otros` fallback folder is created automatically and is not managed as a category in the current interface.
 
-- **Custom categories and extensions:** Allow users to add, edit, or remove custom destination folders and their associated file extensions directly from the app or a configuration file.
-- **Duplicate / name collision handling:** Prevent silent overwrites or move errors when a file with the same name already exists in the destination folder (e.g., renaming, skipping, or prompting the user).
-- **Error handling and validation:** Add `try/except` blocks and clear UI error messages for locked/in-use files, permission issues, or invalid paths.
-- **UI & UX polish:** Improve layout spacing, responsiveness, visual styling, and progress/summary feedback (such as counts of moved files per category).
-- **Code refactoring & configuration:** Decouple UI initialization from module-level execution in `GUI.py` and avoid relying on a global `carpetas` dictionary in `FileSorter.py`.
+## Run the application
+
+Python 3 is required. Tkinter is included with most standard Python installations.
+
+From the project directory, run:
+
+```bash
+python main.py
+```
+
+## Category configuration
+
+`categories.json` stores the folder names and their extension lists. If this file does not exist or cannot be read as a valid category mapping, the application starts with the initial categories above. Changes made with the category controls are saved to this file.
+
+## Project files
+
+- `main.py`: application entry point.
+- `GUI.py`: Tkinter window and category management controls.
+- `FileSorter.py`: file listing, destination folder creation, sorting, and category configuration loading/saving.
+- `categories.json`: saved category configuration, created when the first category change is saved.
