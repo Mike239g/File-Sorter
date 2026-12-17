@@ -173,6 +173,94 @@ def Delete_File_Extension():
     Show_Folder_Extensions()
 
 
+def Modify_Folder():
+    selection = folder_list.curselection()
+    if not selection:
+        messagebox.showinfo("Select a folder", "Select a folder to modify.", parent=root)
+        return
+
+    folder_index = selection[0]
+    old_name = folder_list.get(folder_index)
+    new_name = simpledialog.askstring(
+        "Modify folder",
+        "Enter the new folder name:",
+        initialvalue=old_name,
+        parent=root,
+    )
+    if new_name is None:
+        return
+
+    new_name = new_name.strip()
+    if not new_name:
+        messagebox.showwarning("Invalid folder", "Folder name cannot be empty.", parent=root)
+        return
+    if new_name != old_name and new_name in Sorter.carpetas:
+        messagebox.showwarning("Folder exists", "That folder is already in the list.", parent=root)
+        return
+    if new_name == old_name:
+        return
+
+    original_categories = Sorter.carpetas.copy()
+    categories = list(Sorter.carpetas.items())
+    categories[folder_index] = (new_name, Sorter.carpetas[old_name])
+    Sorter.carpetas.clear()
+    Sorter.carpetas.update(categories)
+    if not Save_Category_Changes():
+        Sorter.carpetas.clear()
+        Sorter.carpetas.update(original_categories)
+        return
+
+    Refresh_Folder_List()
+    folder_list.selection_clear(0, tk.END)
+    folder_list.selection_set(folder_index)
+    folder_list.see(folder_index)
+    Show_Folder_Extensions()
+
+
+def Modify_File_Extension():
+    folder_selection = folder_list.curselection()
+    extension_selection = extension_list.curselection()
+    if not folder_selection:
+        messagebox.showinfo("Select a folder", "Select a folder first.", parent=root)
+        return
+    if not extension_selection:
+        messagebox.showinfo("Select an extension", "Select an extension to modify.", parent=root)
+        return
+
+    folder_name = folder_list.get(folder_selection[0])
+    extension_index = extension_selection[0]
+    old_extension = Sorter.carpetas[folder_name][extension_index]
+    new_extension = simpledialog.askstring(
+        "Modify extension",
+        "Enter the new extension (for example, .txt):",
+        initialvalue=old_extension,
+        parent=root,
+    )
+    if new_extension is None:
+        return
+
+    new_extension = new_extension.strip().lower()
+    if not new_extension:
+        messagebox.showwarning("Invalid extension", "Extension cannot be empty.", parent=root)
+        return
+    if not new_extension.startswith("."):
+        new_extension = "." + new_extension
+    if new_extension != old_extension and new_extension in Sorter.carpetas[folder_name]:
+        messagebox.showwarning("Extension exists", "That extension is already in this folder.", parent=root)
+        return
+    if new_extension == old_extension:
+        return
+
+    Sorter.carpetas[folder_name][extension_index] = new_extension
+    if not Save_Category_Changes():
+        Sorter.carpetas[folder_name][extension_index] = old_extension
+        return
+
+    Show_Folder_Extensions()
+    extension_list.selection_set(extension_index)
+    extension_list.see(extension_index)
+
+
 def Run():
     root.mainloop()
 
@@ -204,16 +292,18 @@ folder_list.pack(fill="both", expand=True)
 folder_list.bind("<<ListboxSelect>>", Show_Folder_Extensions)
 folder_actions = tk.Frame(folder_column)
 folder_actions.pack(fill="x", pady=(5, 0))
-tk.Button(folder_actions, text="add folder", command=Add_Folder).pack(side="left", fill="x", expand=True)
-tk.Button(folder_actions, text="delete folder", command=Delete_Folder).pack(side="left", fill="x", expand=True)
+tk.Button(folder_actions, text="add", command=Add_Folder).pack(side="left", fill="x", expand=True)
+tk.Button(folder_actions, text="delete", command=Delete_Folder).pack(side="left", fill="x", expand=True)
+tk.Button(folder_actions, text="modify", command=Modify_Folder).pack(side="left", fill="x", expand=True)
 
 tk.Label(extension_column, text="Extensions", font=('Arial', 11, 'bold')).pack(anchor="w")
 extension_list = tk.Listbox(extension_column, exportselection=False, height=7)
 extension_list.pack(fill="both", expand=True)
 extension_actions = tk.Frame(extension_column)
 extension_actions.pack(fill="x", pady=(5, 0))
-tk.Button(extension_actions, text="add extension", command=Add_File_Extension).pack(side="left", fill="x", expand=True)
-tk.Button(extension_actions, text="delete extension", command=Delete_File_Extension).pack(side="left", fill="x", expand=True)
+tk.Button(extension_actions, text="add", command=Add_File_Extension).pack(side="left", fill="x", expand=True)
+tk.Button(extension_actions, text="delete", command=Delete_File_Extension).pack(side="left", fill="x", expand=True)
+tk.Button(extension_actions, text="modify", command=Modify_File_Extension).pack(side="left", fill="x", expand=True)
 
 label2 = tk.Label(root, text="", font=('Arial', 12))
 label2.pack(pady=10)
